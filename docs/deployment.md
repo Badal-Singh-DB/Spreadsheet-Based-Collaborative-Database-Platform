@@ -19,7 +19,7 @@ Use these settings in [Streamlit Community Cloud](https://share.streamlit.io/dep
 | Main file path | `streamlit_app.py` |
 | Python | `3.12` |
 
-The repository is private. [Grant Streamlit access to private repositories](https://docs.streamlit.io/deploy/streamlit-community-cloud/get-started/connect-your-github-account) with the GitHub account that owns it before deploying.
+Connect your GitHub account in Streamlit before deploying. If you deploy a private fork, [grant Streamlit access to private repositories](https://docs.streamlit.io/deploy/streamlit-community-cloud/get-started/connect-your-github-account).
 
 With no secrets, the deployment opens a read-only sample workbook. For a writable workspace, create a PostgreSQL database reachable from Community Cloud and enter these values in **Advanced settings → Secrets** before starting the app. Use the database provider's connection and TLS settings.
 
