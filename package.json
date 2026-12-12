@@ -1,0 +1,41 @@
+{
+  "name": "ledgerline",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env server/main.ts --dev",
+    "start": "node --env-file-if-exists=.env server/main.ts",
+    "start:production": "node --env-file-if-exists=.env server/main.ts --production",
+    "build": "vite build --config frontend/vite.config.mjs --configLoader runner",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "test:browser": "node --test tests/browser.e2e.ts",
+    "dev:lumapress": "vite --configLoader runner",
+    "build:lumapress": "vite build --configLoader runner"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@fontsource/dm-sans": "^5.3.1",
+    "@fontsource/manrope": "^5.3.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "lucide-react": "^0.468.0",
+    "pg": "^8.23.1",
+    "proper-lockfile": "^4.1.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^6.0.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/proper-lockfile": "^4.1.4",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "playwright-core": "^1.66.0",
+    "typescript": "^7.0.2"
+  }
+}

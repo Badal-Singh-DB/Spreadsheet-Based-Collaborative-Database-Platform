@@ -1,0 +1,49 @@
+# Install and operate Ledgerline
+
+## Developer setup
+
+1. Install Node.js 24 or newer. Run `npm ci` at the project root.
+2. Run `npm run dev` and open `http://localhost:5173`. The sample workspace uses embedded PostgreSQL data in `.ledger-data/`. Set `LEDGER_DATA_DIR` to keep a separate local demo. Run one local server per data directory. After a forced stop, a leftover lock can take up to 30 seconds to expire.
+3. Add `NVIDIA_API_KEY` to the ignored `.env` file or to the process environment to enable formula suggestions. Restart after changing server settings.
+
+The React and TypeScript sources are in `frontend/src/`. The Node API, PostgreSQL schema, formula evaluator, and data validation are in `server/`. Shared types are in `shared/`.
+
+## PostgreSQL deployment
+
+Provision a dedicated PostgreSQL database and a database role with DDL and read/write access to the application's schema. The application creates its tables on first start. Supply the following through your deployment environment or secret manager.
+
+| Setting | Purpose |
+| --- | --- |
+| `LEDGER_DATABASE_URL` | Dedicated PostgreSQL connection URL. Use TLS options appropriate for your provider. |
+| `LEDGER_ORIGIN` | Public HTTPS origin, including the scheme and without a trailing slash. |
+| `LEDGER_OWNER_EMAIL` | Initial owner email. Required for a new database. |
+| `LEDGER_OWNER_PASSWORD` | Initial owner password, 12 to 128 characters. Required for a new database. Remove the bootstrap secret after the owner exists. |
+| `LEDGER_OWNER_NAME` | Optional display name for the initial owner. |
+| `LEDGER_WORKSPACE_NAME` | Optional workspace name shown in the navigation. |
+| `LEDGER_HOST` and `LEDGER_PORT` | Default to `127.0.0.1` and `5173`. Bind to the private address reachable by your proxy. |
+| `NVIDIA_API_KEY` | Optional server-side NVIDIA credential. |
+
+Build and run the application on the private interface.
+
+```sh
+npm ci
+npm run typecheck
+npm test
+npm run build
+npm run start:production
+```
+
+Terminate TLS at the reverse proxy and forward the original public origin. Keep the Node listener private. Configure the proxy to allow streaming responses for `/api/assistant` and an upstream timeout of at least 80 seconds. Use `GET /api/health` for the readiness check. Production disables demo access, uses Secure session cookies, and requires a remote PostgreSQL connection setting. Manage PostgreSQL backups and restores through your hosting or infrastructure tools.
+
+Owners create local member accounts and provide initial passwords through their organization's approved channel. Members change their passwords in the account dialog. Role changes, password changes, and member removal revoke active sessions.
+
+## Verification commands
+
+```sh
+npm test
+npm run typecheck
+npm run build
+npm run test:browser
+```
+
+The default automated suite uses embedded PostgreSQL. To run the same API checks against a PostgreSQL server, set `LEDGER_TEST_DATABASE_URL` to a test database that permits schema creation. The tests create and remove a randomly named schema. The browser tests use a disposable workspace and the built frontend. On Windows they use installed Chrome when available. Elsewhere, install Chromium with `npx playwright-core install chromium` or set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to an installed browser.

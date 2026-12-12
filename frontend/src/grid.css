@@ -1,0 +1,83 @@
+.grid-frame { border: 1px solid var(--strong-line); background: white; border-radius: 9px; min-width: 0; }
+.grid-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; min-height: 49px; }
+.grid-view { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; padding: 6px 9px; border-radius: 5px; color: var(--green); background: #edf3eb; font-size: 12px; font-weight: 700; }
+.toolbar-tools { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.grid-toolbar .toolbar-button { font-size: 12px; }
+.toolbar-button.applied { color: var(--green); background: #ecf3eb; }
+.tool-count { font: 700 11px var(--mono); }
+.toolbar-divider { height: 20px; width: 1px; background: var(--line); margin: 0 4px; }
+.grid-search { display: flex; gap: 5px; align-items: center; color: var(--muted); }
+.grid-search input { background: transparent; border: 0; padding: 6px 2px; width: 112px; font-size: 12px; }
+.tool-wrap { position: relative; }
+.popover { position: absolute; z-index: 3; right: 0; top: calc(100% + 8px); width: max-content; min-width: 190px; max-width: 240px; padding: 11px; display: grid; gap: 8px; background: white; border: 1px solid var(--strong-line); border-radius: 7px; box-shadow: 0 8px 24px #20302514; }
+.popover strong { font-size: 12px; color: #35463a; }
+.popover select { width: 100%; }
+.popover small { color: var(--muted); }
+.field-toggle { display: flex; gap: 7px; align-items: center; font-size: 12px; }
+.field-toggle input { accent-color: var(--green); }
+.grid-scroll { overflow: auto; max-height: min(65vh, 660px); }
+.sheet { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; min-width: 665px; font-size: 12px; }
+.sheet th, .sheet td { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.sheet :is(th, td):last-child { border-right: 0; }
+.sheet thead th { position: sticky; top: 0; z-index: 1; height: 38px; padding: 0; border-top: 1px solid var(--line); background: #f2f5ef; text-align: left; color: #435448; }
+.sheet th.index-col { width: 43px; text-align: center; color: #617064; }
+.sheet .add-col { width: 39px; text-align: center; }
+.sheet .add-col .icon-button { margin-inline: auto; }
+.sheet td { height: 42px; padding: 0; background: #fff; }
+.sheet tr:nth-child(even) td { background: #fcfdfa; }
+.sheet tbody th { font-weight: 500; }
+.sheet tbody tr:hover td, .sheet tbody tr:hover th { background: #f4f7f2; }
+.sheet.project-sheet { min-width: 830px; }
+.project-sheet th:nth-child(2) { width: 20%; }
+.project-sheet th:nth-child(3) { width: 12%; }
+.project-sheet th:nth-child(4) { width: 14%; }
+.project-sheet th:nth-child(5) { width: 12%; }
+.project-sheet th:nth-child(6) { width: 12%; }
+.sheet:not(.project-sheet) { table-layout: auto; }
+.sheet:not(.project-sheet) th:not(.index-col, .add-col) { min-width: 122px; }
+.sheet:not(.project-sheet) .cell-button { max-width: 240px; }
+.column-heading, .cell-button, .row-index { touch-action: manipulation; border: 0; background: transparent; width: 100%; text-align: left; padding: 0 10px; }
+.column-heading { display: flex; gap: 7px; align-items: center; height: 36px; font-size: 12px; font-weight: 700; }
+.column-heading span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.column-heading svg { color: #607664; }
+.column-heading .head-arrow { margin-left: auto; }
+.cell-button { min-height: 40px; display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; }
+.primary-cell .cell-button { font-weight: 700; }
+.cell-button:focus-visible { outline-offset: -2px; }
+.row-index { text-align: center; min-height: 40px; color: inherit; font: 11px var(--mono); }
+.row-index:hover { color: var(--green); text-decoration: underline; }
+.sheet td.selected { position: relative; background: #edf4ec; box-shadow: inset 0 0 0 1.5px #45815f; }
+.sheet td.formula-cell { background: #f8faf5; }
+.formula-cell .cell-button { color: #385d45; }
+.empty-cell { color: #748176; }
+.status, .person, .linked-value, .date-value, .cell-error { display: inline-flex; gap: 5px; align-items: center; vertical-align: middle; }
+.status { padding: 3px 6px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+.status i { width: 5px; height: 5px; background: currentColor; border-radius: 50%; }
+.status.progress { background: #e8eef5; color: #375979; }
+.status.planned { background: #eeeee8; color: #515c50; }
+.status.completed { background: #e4efe4; color: #326446; }
+.status.hold { background: #f3ecdb; color: #795920; }
+.linked-value, .date-value { color: #53685a; }
+.linked-value svg, .date-value svg { color: #627665; }
+.cell-error, .form-error { color: #8e3832; }
+.inline-editor { display: flex; align-items: center; padding: 2px 3px; gap: 2px; }
+.inline-editor input:not([type=checkbox]), .inline-editor select { width: 100%; border: 0; border-radius: 3px; padding: 3px; font-size: 12px; }
+.inline-editor .icon-button { flex: 0 0 22px; width: 22px; height: 26px; }
+.native-select { display: inline-flex; align-items: center; position: relative; min-width: 0; }
+.native-select select { appearance: none; padding-right: 25px; width: 100%; }
+.native-select svg { pointer-events: none; position: absolute; right: 6px; color: var(--muted); }
+.inline-editor .native-select { flex: 1; }
+.inline-editor .native-select select { padding-right: 16px; }
+.sheet .blank-row td { background: #fdfefb; padding-left: 7px; height: 38px; }
+.sheet .table-empty { padding: 28px 14px; color: var(--muted); }
+.grid-footer { display: flex; justify-content: space-between; gap: 10px; align-items: center; min-height: 39px; padding: 5px 12px; color: var(--muted); font-size: 11px; background: #fff; border-radius: 0 0 9px 9px; }
+.grid-footer > span { display: inline-flex; align-items: center; gap: 6px; }
+.grid-footer kbd { border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; }
+.footer-separator { color: #7b887d; }
+@media (max-width: 520px) {
+  .grid-footer > .grid-tip, .toolbar-divider { display: none; }
+  .grid-toolbar, .toolbar-tools { flex-wrap: wrap; }
+  .grid-search input { width: 92px; }
+  .grid-view { padding-inline: 7px; }
+  .popover { left: 0; right: auto; }
+}

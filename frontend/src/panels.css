@@ -1,0 +1,66 @@
+﻿.surface { background: #fff; border: 1px solid var(--strong-line); border-radius: 9px; }
+.surface-heading { display: flex; align-items: center; justify-content: space-between; padding: 20px; gap: 12px; border-bottom: 1px solid var(--line); }
+.surface h2, .dialog h2 { font: 800 20px/1.2 var(--heading); letter-spacing: -.025em; }
+.surface-heading p, .panel-hint { font-size: 13px; line-height: 1.55; color: var(--muted); margin-top: 5px; }
+.surface-empty { padding: 24px 20px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.surface-list { list-style: none; padding: 0; margin: 0; }
+.surface-list > li { padding: 14px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 12px; min-width: 0; }
+.surface-list > li:last-child { border-bottom: 0; }
+.surface-symbol { width: 35px; height: 35px; background: var(--light-green); color: var(--green); border-radius: 6px; display: grid; place-items: center; flex: 0 0 auto; }
+.list-main { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.list-main small, .graph-node small, .formula-list small { display: block; color: var(--muted); margin-top: 4px; }
+.member-role, .surface-list time { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 12px; }
+.arrow-inline { color: #819082; margin-inline: 4px; }
+.graph-layout { display: grid; grid-template-columns: minmax(160px, 24%) 1fr; }
+.formula-list { border-right: 1px solid var(--line); padding: 12px; }
+.formula-list button { width: 100%; border: 0; background: transparent; display: flex; justify-content: space-between; align-items: center; text-align: left; padding: 10px; border-radius: 6px; font-weight: 700; }
+.formula-list button.current { color: var(--green); background: var(--light-green); }
+.graph-content { min-width: 0; padding: 21px; }
+.graph-chain { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: start; gap: 9px; }
+.graph-group h3 { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 7px; }
+.graph-node { background: #f8faf6; border: 1px solid var(--line); padding: 8px; border-radius: 6px; margin-bottom: 6px; font-weight: 700; overflow-wrap: anywhere; }
+.graph-node.graph-active { background: var(--light-green); border-color: #d5e3d5; color: var(--green); }
+.graph-arrow { color: #69816d; margin-top: 32px; }
+.formula-expression { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); margin-top: 16px; padding-top: 14px; }
+.formula-expression code { overflow-wrap: anywhere; }
+.dialog { width: min(540px, calc(100% - 28px)); max-height: calc(100% - 24px); padding: 0; border: 1px solid var(--strong-line); border-radius: 12px; color: inherit; box-shadow: 0 18px 65px #162a2333; }
+.dialog::backdrop { background: #17291f65; }
+.dialog-inner { padding: 20px; }
+.dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+.dialog-error { margin-bottom: 10px; }
+.stack { display: grid; gap: 13px; }
+.stack label { display: grid; gap: 6px; font-weight: 700; font-size: 13px; }
+.stack label :is(input, select, textarea, small) { font-weight: 400; }
+.dialog-actions, .inline-actions { display: flex; gap: 7px; justify-content: flex-end; flex-wrap: wrap; }
+.dialog-actions { margin-top: 11px; }
+.record-field { display: grid; grid-template-columns: 44% minmax(0, 1fr); align-items: center; gap: 8px; }
+.record-field > span:first-child { display: flex; align-items: center; gap: 7px; color: var(--muted); }
+.relation-button { display: flex; align-items: center; justify-content: space-between; text-align: left; gap: 5px; border: 1px solid var(--line); padding: 7px 9px; color: var(--green); background: #f2f7ef; border-radius: 6px; }
+.ai-box { padding: 10px; background: #f4f7f1; border: 1px solid var(--line); border-radius: 7px; display: grid; gap: 7px; }
+.ai-box output { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
+.help-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; color: var(--muted); }
+.help-list li { display: flex; gap: 8px; align-items: center; }
+.help-list kbd { padding: 4px 6px; background: #f2f5ef; border: 1px solid var(--line); border-radius: 4px; }
+.boot { min-height: 80vh; display: grid; align-content: center; justify-items: center; gap: 15px; color: var(--muted); }
+.entry { min-height: 100dvh; display: grid; grid-template-columns: minmax(340px, 1fr) 1fr; }
+.entry-panel { padding: 32px min(7vw, 100px); background: #fafbf7; }
+.entry-content { max-width: 365px; margin: 12vh auto 28px; }
+.entry-content p { color: var(--muted); margin: 10px 0 22px; line-height: 1.5; }
+.entry-art { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 1px; background: #39634c; }
+.entry-art div { background: #29533e; }
+.entry-art div:nth-child(2), .entry-art div:nth-child(6) { background: #244a36; }
+.entry-art div:nth-child(4) { background: #36644b; }
+@media (max-width: 780px) {
+  .entry { display: block; }
+  .entry-art { display: none; }
+  .entry-panel { min-height: 100dvh; }
+}
+@media (max-width: 520px) {
+  .surface-heading, .surface-list > li { padding: 12px; flex-wrap: wrap; }
+  .surface-list > li { gap: 6px; }
+  .graph-layout { display: block; }
+  .formula-list { border: 0; border-bottom: 1px solid var(--line); }
+  .graph-content { padding: 12px; }
+  .graph-chain { gap: 5px; }
+  .graph-arrow { width: 14px; }
+}
