@@ -7,8 +7,9 @@ import { openStore } from './store.ts'
 import { serveFrontend } from './static.ts'
 
 const production = process.env.NODE_ENV === 'production' || process.argv.includes('--production')
-const dev = process.argv.includes('--dev') && !production
-const origin = process.env.LEDGER_ORIGIN
+const apiOnly = process.argv.includes('--api-only')
+const dev = process.argv.includes('--dev') && !production && !apiOnly
+const origin = apiOnly ? undefined : process.env.LEDGER_ORIGIN
 const url = process.env.LEDGER_DATABASE_URL
 const demo = !production && !url
 const host = process.env.LEDGER_HOST || '127.0.0.1'
@@ -17,13 +18,14 @@ const port = Number(process.env.LEDGER_PORT || '5173')
 if (production && (!url || !origin || !/^https:\/\/[^/]+$/.test(origin))) {
   throw new Error('Production requires LEDGER_DATABASE_URL and an HTTPS LEDGER_ORIGIN.')
 }
+if (apiOnly && host !== '127.0.0.1') throw new Error('API-only mode requires the IPv4 loopback interface.')
 if (demo && !['127.0.0.1', 'localhost', '::1'].includes(host)) throw new Error('Demo mode is limited to loopback.')
 if (!Number.isInteger(port) || port < 0 || port > 65535 || (production && port === 0)) throw new Error('LEDGER_PORT is invalid.')
 
 const directory = process.env.LEDGER_DATA_DIR ? resolve(process.env.LEDGER_DATA_DIR) :
   fileURLToPath(new URL('../.ledger-data/', import.meta.url))
-if (demo) await mkdir(directory, { recursive: true })
-const store = await openStore({ url, directory: demo ? directory : undefined, demo })
+if (demo && !apiOnly) await mkdir(directory, { recursive: true })
+const store = await openStore({ url, directory: demo && !apiOnly ? directory : undefined, demo })
 const dist = new URL(dev ? '../dist/ledger-dev/' : '../dist/ledgerline/', import.meta.url)
 async function watchFrontend() {
   const settings: InlineConfig & { configLoader: 'runner' } = {
@@ -63,7 +65,7 @@ try {
   const server = createHttp(store, {
     demo, origin, secure: production, key: process.env.NVIDIA_API_KEY?.trim(),
     workspaceName: process.env.LEDGER_WORKSPACE_NAME?.trim().slice(0, 80) || undefined,
-    frontend: await serveFrontend(dist, dev),
+    frontend: apiOnly ? undefined : await serveFrontend(dist, dev),
   })
   server.listen(port, host, () => {
     const address = server.address()

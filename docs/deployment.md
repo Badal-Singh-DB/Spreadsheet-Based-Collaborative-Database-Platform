@@ -8,6 +8,32 @@
 
 The React and TypeScript sources are in `frontend/src/`. The Node API, PostgreSQL schema, formula evaluator, and data validation are in `server/`. Shared types are in `shared/`.
 
+## Deploy on Streamlit Community Cloud
+
+Use these settings in [Streamlit Community Cloud](https://share.streamlit.io/deploy).
+
+| Setting | Value |
+| --- | --- |
+| Repository | `Badal-Singh-DB/Spreadsheet-Based-Collaborative-Database-Platform` |
+| Branch | `main` |
+| Main file path | `streamlit_app.py` |
+| Python | `3.12` |
+
+The repository is private. [Grant Streamlit access to private repositories](https://docs.streamlit.io/deploy/streamlit-community-cloud/get-started/connect-your-github-account) with the GitHub account that owns it before deploying.
+
+With no secrets, the deployment opens a read-only sample workbook. For a writable workspace, create a PostgreSQL database reachable from Community Cloud and enter these values in **Advanced settings → Secrets** before starting the app. Use the database provider's connection and TLS settings.
+
+```toml
+LEDGER_DATABASE_URL = "postgresql://USER:PASSWORD@HOST:5432/DATABASE?sslmode=require"
+LEDGER_OWNER_EMAIL = "owner@example.com"
+LEDGER_OWNER_PASSWORD = "choose-a-new-password-at-least-12-characters"
+# NVIDIA_API_KEY = "add-a-new-server-side-key-to-enable-formula-suggestions"
+```
+
+The Streamlit interface starts the shared Node API on the internal loopback interface. Python dependencies include Node.js 24. On the first startup the app installs the locked npm dependencies if needed. Allow startup to complete before refreshing. Edit views use **Refresh data** to fetch the latest workbook.
+
+To run the same entrypoint locally, install the requirements into a separate Python environment and run `python -m streamlit run streamlit_app.py`. To enable writes locally, use `.streamlit/secrets.toml` or server environment variables. The React frontend remains available with the original Node commands.
+
 ## Deploy a preview on Render
 
 The root [render.yaml](../render.yaml) defines a Node.js web service and a PostgreSQL database on the free plans. The app connects to PostgreSQL over Render's private network.

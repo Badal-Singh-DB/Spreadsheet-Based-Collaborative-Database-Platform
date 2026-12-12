@@ -22,3 +22,4 @@ dist/
 *.db-wal
 *.sqlite
 *.sqlite3
+.streamlit/secrets.toml

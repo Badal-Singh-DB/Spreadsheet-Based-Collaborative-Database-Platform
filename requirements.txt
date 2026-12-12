@@ -1,0 +1,2 @@
+streamlit==1.68.0
+nodejs-wheel==24.19.0

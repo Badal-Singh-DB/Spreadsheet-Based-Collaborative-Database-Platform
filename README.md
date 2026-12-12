@@ -24,6 +24,8 @@ Open [http://localhost:5173](http://localhost:5173). The first start creates a s
 
 ## Production and verification
 
+Streamlit Community Cloud uses [streamlit_app.py](./streamlit_app.py) on `main`. The [Streamlit deployment instructions](./docs/deployment.md#deploy-on-streamlit-community-cloud) cover private GitHub access and PostgreSQL setup.
+
 See [the deployment guide](./docs/deployment.md) for PostgreSQL provisioning, environment variables, and checks. The verification workflow is in [SKILL.md](./SKILL.md).
 
 The application supports one shared workspace per database, with up to 12 tables, 30 fields per table, and 250 records per table, and 2 MB of workbook data. PostgreSQL stores the workbook in JSONB and stores sessions, members, and the edit log in separate tables. Workbook saves and audit inserts commit together. The production adapter uses the PostgreSQL network driver.
