@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: spreadsheet-collaborative-platform
+    runtime: node
+    branch: main
+    plan: free
+    region: singapore
+    buildCommand: npm ci --include=dev && npm run typecheck && npm run build
+    startCommand: >-
+      LEDGER_ORIGIN="$RENDER_EXTERNAL_URL"
+      LEDGER_HOST=0.0.0.0
+      LEDGER_PORT="$PORT"
+      npm run start:production
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24.x"
+      - key: LEDGER_DATABASE_URL
+        fromDatabase:
+          name: spreadsheet-collaborative-db
+          property: connectionString
+      - key: LEDGER_OWNER_EMAIL
+        sync: false
+      - key: LEDGER_OWNER_PASSWORD
+        sync: false
+
+databases:
+  - name: spreadsheet-collaborative-db
+    plan: free
+    region: singapore
+    ipAllowList: []

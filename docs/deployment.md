@@ -8,6 +8,17 @@
 
 The React and TypeScript sources are in `frontend/src/`. The Node API, PostgreSQL schema, formula evaluator, and data validation are in `server/`. Shared types are in `shared/`.
 
+## Deploy a preview on Render
+
+The root [render.yaml](../render.yaml) defines a Node.js web service and a PostgreSQL database on the free plans. The app connects to PostgreSQL over Render's private network.
+
+1. Sign in to [Render Blueprints](https://dashboard.render.com/blueprints). Connect GitHub and give the Render GitHub App access to this repository.
+2. Create a Blueprint from the repository's `main` branch using the root `render.yaml`.
+3. Enter your `LEDGER_OWNER_EMAIL` and a new `LEDGER_OWNER_PASSWORD` (12 to 128 characters) in Render's setup form.
+4. Deploy, then open the web service URL and sign in with the owner account. Set a new `NVIDIA_API_KEY` in the web service's environment if you want formula suggestions.
+
+The free database expires after 30 days. Use a durable PostgreSQL plan for data you intend to keep. [Render free plan limits](https://render.com/docs/free)
+
 ## PostgreSQL deployment
 
 Provision a dedicated PostgreSQL database and a database role with DDL and read/write access to the application's schema. The application creates its tables on first start. Supply the following through your deployment environment or secret manager.
